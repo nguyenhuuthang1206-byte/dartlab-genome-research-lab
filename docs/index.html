@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DartLab Genome — 6-Engine Computational Research Laboratory</title>
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --ink: #14171a;
+      --muted: #5a636d;
+      --line: #d9dde2;
+      --accent: #0f4c81;
+      --accent-soft: #e8f1f8;
+      --warn: #b42318;
+      --ok: #067647;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { border-bottom: 2px solid var(--ink); padding-bottom: 20px; margin-bottom: 28px; }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(24px, 3.2vw, 36px); line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); max-width: 78ch; margin: 0; font-size: 15px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 24px 0 32px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      padding: 16px 18px;
+    }
+    .kpi.warn { border-top-color: var(--warn); }
+    .kpi.ok { border-top-color: var(--ok); }
+    .kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-family: var(--mono); font-size: 28px; font-weight: 700; margin: 4px 0; }
+    .kpi-note { font-size: 13px; color: var(--muted); }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    h2 { font-size: 19px; margin: 0 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { font-size: 12px; text-transform: uppercase; color: var(--muted); background: #fafaf8; }
+    td.num, th.num { text-align: right; font-family: var(--mono); }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge.ok { background: #ecfdf3; color: var(--ok); }
+    .badge.warn { background: #fef3f2; color: var(--warn); }
+    .bar-row { display: grid; grid-template-columns: 190px 1fr 84px; gap: 10px; align-items: center; margin: 8px 0; font-size: 13px; }
+    .bar-track { background: #eef0f3; height: 14px; position: relative; }
+    .bar-fill { height: 100%; background: var(--accent); }
+    .bar-fill.warn { background: var(--warn); }
+    .bar-fill.ok { background: var(--ok); }
+    pre {
+      background: #14171a;
+      color: #eef2f6;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 13px;
+      border-radius: 3px;
+    }
+    footer { color: var(--muted); font-size: 13px; margin-top: 28px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">DartLab Genome v0.1.0-preview · Commit 31a25e20 · Seed 42 · Stdlib Python 3.12</div>
+      <h1>Topology-Coupled Strategic Routing &amp; Heavy-Traffic Queueing Lab</h1>
+      <p class="sub">Matched-baseline computational investigation chaining all six DartLab Genome preview engines (<code>ramsey</code>, <code>connectivity</code>, <code>push_sum</code>, <code>queue_mm1</code>, <code>regret_matching</code>, <code>causal</code>) with zero external packages and stdlib integration adapters.</p>
+    </header>
+
+    <div class="kpi-grid" id="kpis"></div>
+
+    <section>
+      <h2>1. Matched-Baseline Strategic Routing (300 Deterministic Trials)</h2>
+      <p>Arm A uses a capacity-proportional linear-utilization heuristic (no Genome access). Arm B constructs the exact M/M/1 delay matrix via <code>queue_mm1</code> and solves the minimax routing game via <code>regret_matching</code> (2,500 steps).</p>
+      <div id="routing-bars"></div>
+      <div id="routing-table"></div>
+    </section>
+
+    <section>
+      <h2>2. Heavy-Traffic Amplification of Push-Sum Consensus Residuals</h2>
+      <p>Gossip estimation error from <code>push_sum</code> on the Ramsey C5 witness feeds directly into <code>queue_mm1</code>. Near saturation (&rho; &rarr; 1), tiny consensus errors amplify up to <strong>66.66&times;</strong> in wait time and trigger false stability flips.</p>
+      <div id="amp-table"></div>
+    </section>
+
+    <section>
+      <h2>3. Confounded Causal Telemetry &amp; Simpson's Paradox Recovery</h2>
+      <p>Across 1,200 simulated routing episodes where severe traffic bursts trigger both Genome activation and higher baseline SLA breaches, naive observational comparison reverses the sign of the true treatment effect. Genome <code>causal.estimate</code> with backdoor adjustment recovers the true negative ATE.</p>
+      <div id="causal-table"></div>
+    </section>
+
+    <section>
+      <h2>4. Ramsey Extremal Witness &amp; Connectivity Fragility</h2>
+      <div id="topo-table"></div>
+    </section>
+
+    <section>
+      <h2>5. Reproducible Execution</h2>
+      <pre>git clone https://github.com/nguyenhuuthang1206-byte/dartlab-genome-research-lab.git
+cd dartlab-genome-research-lab
+git clone --depth 1 --branch v0.1.0-preview https://github.com/ivxxbeats/DartLab-Genome.git upstream/DartLab-Genome
+python lab_experiment.py --engine-dir upstream/DartLab-Genome/engines/six-engine-preview --out docs/results.json
+python -m unittest discover -s tests -v</pre>
+    </section>
+
+    <footer>
+      <span>Evidence source: <a href="./results.json">results.json</a></span>
+      <span><a href="https://github.com/nguyenhuuthang1206-byte/dartlab-genome-research-lab">GitHub Repository</a> · <a href="https://github.com/ivxxbeats/DartLab-Genome/discussions/8">Discussion #8</a></span>
+    </footer>
+  </div>
+
+  <script>
+    fetch('./results.json')
+      .then(r => r.json())
+      .then(d => {
+        const e1 = d.exp1_ramsey_connectivity;
+        const e2 = d.exp2_heavy_traffic_amplification;
+        const e3 = d.exp3_matched_baseline_routing;
+        const e4 = d.exp4_causal_simpsons_paradox;
+
+        document.getElementById('kpis').innerHTML = `
+          <div class="kpi ok">
+            <div class="kpi-label">Minimax Cost Reduction</div>
+            <div class="kpi-val">-${e3.delta.worst_case_cost_reduction_pct}%</div>
+            <div class="kpi-note">Arm B wins ${e3.delta.genome_win_rate_pct}% (${e3.n_trials}/${e3.n_trials} trials)</div>
+          </div>
+          <div class="kpi warn">
+            <div class="kpi-label">Peak M/M/1 Amplification</div>
+            <div class="kpi-val">${e2.max_amplification_factor}x</div>
+            <div class="kpi-note">${e2.stability_flips} false stability flips at &rho; &ge; 0.96</div>
+          </div>
+          <div class="kpi ok">
+            <div class="kpi-label">Causal Bias Reduction</div>
+            <div class="kpi-val">${(e4.arm_a_abs_bias / e4.arm_b_abs_bias).toFixed(1)}x</div>
+            <div class="kpi-note">Naive ${e4.arm_a_naive_ate > 0 ? '+' : ''}${e4.arm_a_naive_ate} vs Genome ${e4.arm_b_genome_ate}</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Ramsey C5 Witness</div>
+            <div class="kpi-val">${e1.ramsey_n5.edge_count} edges</div>
+            <div class="kpi-note">k=2 disconnect rate: ${(e1.fragility_sweeps.ramsey_c5_k2.disconnect_rate * 100).toFixed(0)}% vs 0% in K5</div>
+          </div>
+        `;
+
+        const maxCost = Math.max(e3.arm_a_baseline.mean_worst_case_cost, e3.arm_b_genome.mean_worst_case_cost);
+        document.getElementById('routing-bars').innerHTML = `
+          <div class="bar-row">
+            <strong>Arm A (Baseline Heuristic)</strong>
+            <div class="bar-track"><div class="bar-fill warn" style="width:${(e3.arm_a_baseline.mean_worst_case_cost/maxCost*100).toFixed(1)}%"></div></div>
+            <span class="num">${e3.arm_a_baseline.mean_worst_case_cost}</span>
+          </div>
+          <div class="bar-row">
+            <strong>Arm B (Genome Pipeline)</strong>
+            <div class="bar-track"><div class="bar-fill ok" style="width:${(e3.arm_b_genome.mean_worst_case_cost/maxCost*100).toFixed(1)}%"></div></div>
+            <span class="num">${e3.arm_b_genome.mean_worst_case_cost}</span>
+          </div>
+        `;
+
+        document.getElementById('routing-table').innerHTML = `
+          <table>
+            <thead><tr><th>Arm</th><th class="num">Mean Worst Cost</th><th class="num">SLA Breaches (&gt;0.65)</th><th class="num">Latency (ms)</th><th class="num">Mean Duality Gap</th></tr></thead>
+            <tbody>
+              <tr><td>Arm A — Baseline (No Genome)</td><td class="num">${e3.arm_a_baseline.mean_worst_case_cost}</td><td class="num">${e3.arm_a_baseline.sla_breach_count} / ${e3.n_trials} (${e3.arm_a_baseline.sla_breach_rate_pct}%)</td><td class="num">${e3.arm_a_baseline.mean_decision_ms}</td><td class="num">n/a</td></tr>
+              <tr><td>Arm B — Genome (<code>queue_mm1</code> + <code>regret_matching</code>)</td><td class="num"><strong>${e3.arm_b_genome.mean_worst_case_cost}</strong></td><td class="num"><strong>${e3.arm_b_genome.sla_breach_count} / ${e3.n_trials} (${e3.arm_b_genome.sla_breach_rate_pct}%)</strong></td><td class="num">${e3.arm_b_genome.mean_decision_ms}</td><td class="num">${e3.arm_b_genome.mean_duality_gap}</td></tr>
+            </tbody>
+          </table>
+        `;
+
+        const keyRows = e2.rows.filter(r => [0.5, 0.92, 0.96, 0.985].includes(r.rho) && [2, 5, 10, 50].includes(r.steps));
+        document.getElementById('amp-table').innerHTML = `
+          <table>
+            <thead><tr><th class="num">&rho;</th><th class="num">Steps</th><th class="num">Consensus Err</th><th class="num">True W_q</th><th class="num">Est W_q</th><th class="num">Amplification</th><th>Stability Flip</th></tr></thead>
+            <tbody>
+              ${keyRows.map(r => `<tr>
+                <td class="num">${r.rho}</td>
+                <td class="num">${r.steps}</td>
+                <td class="num">${r.consensus_rel_err_pct}%</td>
+                <td class="num">${r.true_wait_queue}</td>
+                <td class="num">${r.est_wait_queue ?? 'UNSTABLE'}</td>
+                <td class="num">${r.amplification_factor !== null ? r.amplification_factor + 'x' : 'pole'}</td>
+                <td>${r.stability_flip ? '<span class="badge warn">FLIP</span>' : '<span class="badge ok">OK</span>'}</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        `;
+
+        document.getElementById('causal-table').innerHTML = `
+          <table>
+            <thead><tr><th>Estimator</th><th class="num">ATE Estimate</th><th class="num">Abs Bias vs Truth (${e4.true_population_ate})</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Arm A — Naive Unadjusted Difference</td><td class="num">+${e4.arm_a_naive_ate}</td><td class="num">${e4.arm_a_abs_bias}</td><td><span class="badge warn">Simpson Sign Reversal</span></td></tr>
+              <tr><td>Arm B — Genome <code>causal.estimate</code> (adjust: <code>burst</code>)</td><td class="num"><strong>${e4.arm_b_genome_ate}</strong></td><td class="num"><strong>${e4.arm_b_abs_bias}</strong></td><td><span class="badge ok">${e4.arm_b_genome_status}</span></td></tr>
+              <tr><td>Negative Control (<code>adjust: []</code>)</td><td class="num">n/a</td><td class="num">n/a</td><td><span class="badge">${e4.negative_control_unadjusted.status}: ${e4.negative_control_unadjusted.reason}</span></td></tr>
+            </tbody>
+          </table>
+        `;
+
+        const fs = e1.fragility_sweeps;
+        document.getElementById('topo-table').innerHTML = `
+          <table>
+            <thead><tr><th>Topology Sweep</th><th class="num">Removed (k)</th><th class="num">Cases</th><th class="num">Disconnect Rate</th><th class="num">Min Largest Comp.</th></tr></thead>
+            <tbody>
+              <tr><td>Ramsey C5 Witness (<code>ramsey(5)</code>)</td><td class="num">1</td><td class="num">${fs.ramsey_c5_k1.cases}</td><td class="num">${(fs.ramsey_c5_k1.disconnect_rate*100).toFixed(1)}%</td><td class="num">${fs.ramsey_c5_k1.min_largest_component_frac}</td></tr>
+              <tr><td>Ramsey C5 Witness (<code>ramsey(5)</code>)</td><td class="num">2</td><td class="num">${fs.ramsey_c5_k2.cases}</td><td class="num">${(fs.ramsey_c5_k2.disconnect_rate*100).toFixed(1)}%</td><td class="num">${fs.ramsey_c5_k2.min_largest_component_frac}</td></tr>
+              <tr><td>Complete Graph K5</td><td class="num">2</td><td class="num">${fs.complete_k5_k2.cases}</td><td class="num">${(fs.complete_k5_k2.disconnect_rate*100).toFixed(1)}%</td><td class="num">${fs.complete_k5_k2.min_largest_component_frac}</td></tr>
+              <tr><td>Ring C10</td><td class="num">2</td><td class="num">${fs.ring_c10_k2.cases}</td><td class="num">${(fs.ring_c10_k2.disconnect_rate*100).toFixed(1)}%</td><td class="num">${fs.ring_c10_k2.min_largest_component_frac}</td></tr>
+            </tbody>
+          </table>
+        `;
+      });
+  </script>
+</body>
+</html>
