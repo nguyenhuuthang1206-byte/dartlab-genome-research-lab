@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Clone pinned DartLab Genome v0.1.0-preview
+        run: git clone --depth 1 --branch v0.1.0-preview https://github.com/ivxxbeats/DartLab-Genome.git upstream/DartLab-Genome
+      - name: Run 6-engine lab suite & unit tests
+        env:
+          DARTLAB_ENGINE_DIR: upstream/DartLab-Genome/engines/six-engine-preview
+        run: |
+          python lab_experiment.py --engine-dir "$DARTLAB_ENGINE_DIR" --out docs/results.json
+          python -m unittest discover -s tests -v
