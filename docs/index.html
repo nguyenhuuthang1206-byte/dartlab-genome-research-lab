@@ -92,8 +92,8 @@
       border-radius: 3px;
     }
     footer { color: var(--muted); font-size: 13px; margin-top: 28px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { opacity: 0.85; }
   </style>
 </head>
 <body>
@@ -104,6 +104,7 @@
       <p class="sub">Matched-baseline computational investigation chaining all six DartLab Genome preview engines (<code>ramsey</code>, <code>connectivity</code>, <code>push_sum</code>, <code>queue_mm1</code>, <code>regret_matching</code>, <code>causal</code>) with zero external packages and stdlib integration adapters.</p>
     </header>
 
+    <main>
     <div class="kpi-grid" id="kpis"></div>
 
     <section>
@@ -138,6 +139,7 @@ git clone --depth 1 --branch v0.1.0-preview https://github.com/ivxxbeats/DartLab
 python lab_experiment.py --engine-dir upstream/DartLab-Genome/engines/six-engine-preview --out docs/results.json
 python -m unittest discover -s tests -v</pre>
     </section>
+    </main>
 
     <footer>
       <span>Evidence source: <a href="./results.json">results.json</a></span>
